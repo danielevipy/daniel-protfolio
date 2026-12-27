@@ -1,89 +1,68 @@
-import React from 'react';
-import './about.css';
-import ME from '../../assets/about-me.jpeg';
-import { FaAward } from 'react-icons/fa';
-import { FaBookReader } from 'react-icons/fa';
-import { GiBrain } from 'react-icons/gi';
+import React from "react";
+import ME from "../../assets/about-me.jpeg";
+import { FaCode, FaRobot, FaCloud } from "react-icons/fa";
 
-const About = () => {
-  return (
-    <section id="about">
-      <h5>Get to know</h5>
-      <h2>About Me</h2>
+const cards = [
+  {
+    Icon: FaCode,
+    title: "Full Stack",
+    text: "React on the front, Node.js and Python on the back, with REST APIs and reliable integrations.",
+  },
+  {
+    Icon: FaRobot,
+    title: "AI & Automation",
+    text: "LLM features, agents, vector search and automated workflows.",
+  },
+  {
+    Icon: FaCloud,
+    title: "Cloud & Quality",
+    text: "AWS, Docker, CI/CD and end-to-end testing with Playwright.",
+  },
+];
 
-      <div className="container about__cards">
-        <article className="about__card">
-          <FaBookReader className="about__icon" />
-          <h5>My Knowledge</h5>
-          <small>
-            In depth understanding of development concepts, ideas and
-            technologies.
-          </small>
-        </article>
-        <article className="about__card">
-          <GiBrain className="about__icon" />
-          <h5>My Logical & Creative Thinking</h5>
-          <small>Skills to study any problem and find the solution.</small>
-        </article>
-        <article className="about__card">
-          <FaAward className="about__icon" />
-          <h5>My Personality</h5>
-          <small>
-            Loyalty and integrity are the cornerstones of my personal and
-            professional ethos.
-          </small>
-        </article>
-      </div>
-      <div className="container about__container">
-        <div className="about__me">
-          <div className="about__me-image">
-            <img src={ME} alt="About"></img>
-          </div>
-        </div>
-        <div className="about__content">
-          <div>
-            <p>
-              As an aspiring developer with a strong foundation in computer
-              science fundamentals, <br />I am passionately committed to a
-              career in software development.
-              <br />I am known for my ability to learn quickly and
-              independently, i have got a growth mindset that drives me to
-              continuously seek self improvement.
-              <br /> My curiosity and willingness to experiment have often led
-              me to innovative solutions.
-              <br />
-              As a team player with strong interpersonal and communication
-              skills, I excel in collaborative environments, where I can share
-              ideas and contribute to business growth.
-              <br />
-              My creativity, reliability, and effective task management skills
-              are complemented by my ability to define scopes, manage risks,
-              changes and oversee projects.
-              <br />I am not daunted by challenges; rather, I am highly
-              motivated and adept at problem solving.
-              <br />
-              I am firmly convinced that each challenge I overcome not only
-              contributes to my personal development but also molds me into a
-              better version of myself.
-              <br />
-              My decision making ability, commitment, and sense of
-              responsibility are key strengths that I bring to any team.
-              <br />I am open minded and value the importance of giving and
-              receiving feedback respectfully.
-              <br />
-              This open mindedness, combined with my technical skills and
-              eagerness to contribute to a dynamic organization, positions me
-              well for a rewarding career in development.
-            </p>
-          </div>
+const About = () => (
+  <section id="about" className="container reveal">
+    <p className="section-label">{"// get to know"}</p>
+    <h2 className="section-title">
+      About Me{" "}
+      <span className="rocket" role="img" aria-label="rocket">
+        🚀
+      </span>
+    </h2>
 
-          <a href="#contact" className="btn btn-primary">
-            Let's Talk
-          </a>
+    <div className="about">
+      <div className="orbit">
+        <img className="about__photo" src={ME} alt="Daniel Levi at work" />
+        <div className="orbit__path" aria-hidden="true">
+          <span role="img" aria-label="rocket">🚀</span>
         </div>
       </div>
-    </section>
-  );
-};
+      <div>
+        <p>
+          I'm a software engineer with hands-on experience developing full-stack
+          applications, AI-powered workflows and cloud-based systems.
+        </p>
+        <p>
+          I like owning a task from design to delivery. I research
+          independently, solve problems, learn quickly and work well with a
+          team.
+        </p>
+        <a href="#contact" className="btn btn-primary">
+          Let's Talk
+        </a>
+      </div>
+    </div>
+
+    <div className="grid">
+      {cards.map(({ Icon, title, text }) => (
+        <article key={title} className="card">
+          <Icon className="card__icon" />
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default About;

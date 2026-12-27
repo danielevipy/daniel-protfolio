@@ -1,132 +1,74 @@
 import React from "react";
-import "./experience.css";
-import { BsPatchCheckFill } from "react-icons/bs";
 
-const inputs = [
+export const jobs = [
   {
-    title: "Object Oriented Programming",
-    points: [
-      "I write code in a way that's organized and easy to expand.",
-      "I use OOP to make my projects easier to maintain and improve over time.",
-    ],
+    date: "Mar 2026 - Present",
+    role: "Full Stack Developer",
+    company: "Code Blue Cyber",
+    tech: ["React", "Node.js", "TypeScript", "PostgreSQL", "Supabase", "AWS", "Playwright"],
   },
   {
-    title: "Data Structures",
-    points: [
-      "I know how to organize and manage data efficiently.",
-      "I choose the right data structures to make programs run better.",
-    ],
+    date: "Aug 2024 - Mar 2026",
+    role: "Full Stack Developer",
+    company: "Lendlord · Tel Aviv",
+    tech: ["React", "TypeScript", "Node.js (Koa)", "MongoDB", "LangChain", "Pinecone"],
   },
   {
-    title: "Web APIs",
-    points: [
-      "I build and connect Web APIs so different software can talk to each other.",
-      "I make sure data flows smoothly and systems work well together.",
-    ],
+    date: "Jun 2024 - Aug 2024",
+    role: "Backend Developer",
+    company: "WeWise · Tel Aviv",
+    tech: ["Node.js", "Express", "MongoDB", "REST APIs"],
   },
   {
-    title: "Software Testing",
-    points: [
-      "I carefully test my code to make sure it works correctly and reliably.",
-    ],
+    date: "Dec 2016 - Jan 2018",
+    role: "Android Developer",
+    company: "Helicon Books · Herzliya",
+    tech: ["Java", "Android SDK", "SQL", "REST APIs"],
   },
   {
-    title: "Parallel Computing",
-    points: [
-      "I work with asynchronous code, threads, and multiple processes.",
-      "This helps me run several tasks at the same time efficiently.",
-    ],
-  },
-  {
-    title: "Computer Systems & Architecture",
-    points: [
-      "I understand how software and hardware work together.",
-      "I look for ways to make systems faster and more efficient.",
-    ],
-  },
-  {
-    title: "Networking",
-    points: [
-      "I understand basic networking and how data moves through networks.",
-      "I know how to keep networks running smoothly and reliably.",
-    ],
-  },
-  {
-    title: "Command Line & Bash Scripting",
-    points: [
-      "I use the command line to navigate systems and automate tasks.",
-      "I write scripts to make repetitive work faster and easier.",
-    ],
-  },
-  {
-    title: "Unix Operating Systems",
-    points: [
-      "I am comfortable using Unix systems and can handle common tasks on them.",
-    ],
-  },
-  {
-    title: "Machine Learning & Computer Vision",
-    points: [
-      "I have some experience with Machine Learning and Computer Vision projects.",
-      "I can use tools like Mediapipe for real time gesture, face, and object recognition.",
-    ],
-  },
-  {
-    title: "Robotics & Electronics",
-    points: [
-      "I am interested in robotics and electronics and spend my free time learning and experimenting with them.",
-    ],
+    date: "2013 - 2015",
+    role: "Military Service",
+    company: "Israeli Air Force",
+    tech: [],
   },
 ];
 
-const Experience = () => {
-  return (
-    <section id="experience">
-      <h5> Programming languages</h5>
-      <h2>My Experience</h2>
-      <div className="container experience__container">
-        {/* End of frontend */}
+const education = [
+  "Open University of Israel: Computer Science coursework",
+  "HackerU College: Web and Mobile Development",
+  "SheCodes",
+  "Udemy courses",
+];
 
-        <div className="experience__lang">
-          <div className="experience__content">
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Python</h4>
-                <small className="text-green">Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Javascript / Typescript</h4>
-                <small className="text-green">Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>C/C++</h4>
-                <small className="text-green">Intermediate</small>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-      <div className="container professional_skills__grid">
-        {inputs.map((skill, idx) => (
-          <div key={idx} className="professional_skill_card">
-            <h4>{skill.title}</h4>
-            <ul>
-              {skill.points.map((point, i) => (
-                <li key={i}>{point}</li>
+const Experience = () => (
+  <section id="experience" className="container reveal">
+    <p className="section-label">{"// where I've worked"}</p>
+    <h2 className="section-title">Experience</h2>
+
+    <ol className="timeline">
+      {jobs.map(({ date, role, company, tech }) => (
+        <li key={company} className="card">
+          <span className="timeline__date">{date}</span>
+          <h3>{role}</h3>
+          <p>{company}</p>
+          {tech.length > 0 && (
+            <ul className="chips">
+              {tech.map((t) => (
+                <li key={t}>{t}</li>
               ))}
             </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <h3 className="subtitle">Education</h3>
+    <ul className="chips chips--center">
+      {education.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  </section>
+);
 
 export default Experience;

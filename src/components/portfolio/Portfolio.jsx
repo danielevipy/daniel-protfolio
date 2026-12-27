@@ -1,178 +1,151 @@
-import CODE_IMG from "../../assets/code.svg";
-import React from "react";
+import React, { useState } from "react";
+import { FaGithub, FaComments, FaUsers, FaShoppingCart, FaStickyNote, FaThLarge, FaGlobeAmericas, FaTasks, FaStore, FaImages, FaBlog, FaDumbbell, FaGamepad, FaLaptopCode } from "react-icons/fa";
 
-import "../portfolio/portfolio.css";
-
-const data = [
+export const projects = [
   {
-    id: 15,
-    image: CODE_IMG,
-    title: "Hangman Game",
-    stack: "Python",
-    github: "https://github.com/danielevipy/HangmanGame",
-    demo: "",
-  },
-  {
-    id: 14,
-    image: CODE_IMG,
-    title: "Hand Tracking",
-    stack: "ML | CV | Python",
-    github: "https://github.com/danielevipy/HandTracking",
-    demo: "",
-  },
-  {
-    id: 13,
-    image: CODE_IMG,
-    title: "Motions Counter",
-    stack: "ML | CV | Python",
-    github: "https://github.com/danielevipy/MotionsCounter",
-    demo: "",
-  },
-  {
-    id: 12,
-    image: CODE_IMG,
     title: "Messaging System",
-    stack: "Django, DRF | SQL",
+    text: "REST API for user messaging with token authentication, read status and filtering.",
+    stack: ["Django", "DRF", "SQL"],
+    Icon: FaComments,
     github: "https://github.com/danielevipy/messaging_system/tree/dev",
-    demo: "",
   },
   {
-    id: 11,
-    image: CODE_IMG,
-    title: "Card Game",
-    stack: "Python",
-    github: "https://github.com/danielevipy/maxHandWins",
-    demo: "",
-  },
-  {
-    id: 10,
-    image: CODE_IMG,
     title: "CRM System",
-    stack: "Django | SQL",
+    text: "Customer relationship management web app.",
+    stack: ["Django", "SQL"],
+    Icon: FaUsers,
     github: "https://github.com/danielevipy/Django-CRM",
-    demo: "",
   },
   {
-    id: 9,
-    image: CODE_IMG,
-    title: "Ecommerce Website",
-    stack: "React | Node | Express | MongoDB",
+    title: "Ecommerce Store",
+    text: "Full-stack online store.",
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+    Icon: FaShoppingCart,
     github: "https://github.com/danielevipy/oved_store_eco",
-    demo: "",
   },
   {
-    id: 8,
-    image: CODE_IMG,
-    title: "Gallery",
-    stack: "React | Node | Express",
-    github: "https://github.com/danielevipy/ms_app_daniel_levi",
-    demo: "",
-  },
-  {
-    id: 7,
-    image: CODE_IMG,
-    title: "Store API",
-    stack: "Node | Express | MongoDB",
-    github: "https://github.com/danielevipy/Store-API",
-    demo: "",
-  },
-  {
-    id: 6,
-    image: CODE_IMG,
-    title: "Task Manager",
-    stack: "Node | Express | MongoDB",
-    github: "https://github.com/danielevipy/TaskManager",
-    demo: "",
-  },
-  {
-    id: 5,
-    image: CODE_IMG,
     title: "Notes",
-    stack: "TypeScript | Vite | React",
+    text: "A small, fast note-taking app.",
+    stack: ["TypeScript", "React", "Vite"],
+    Icon: FaStickyNote,
     github: "https://github.com/danielevipy/notes",
-    demo: "http://notes.danielevi.co.il/",
+    demo: "https://notes.danielevi.co.il/",
   },
   {
-    id: 4,
-    image: CODE_IMG,
-    title: "Daniel Levi Protfolio",
-    stack: "React",
-    github: "https://github.com/danielevipy/daniel-protfolio",
-    demo: "http://danielevi.co.il/",
-  },
-  {
-    image: CODE_IMG,
-    id: 3,
-    title: "Blog",
-    stack: "React | Node | Express | MongoDB",
-    github: "https://github.com/danielevipy/InBalance",
-    demo: "",
-  },
-  {
-    image: CODE_IMG,
-    id: 2,
-    title: "Earth",
-    stack: "Three JS | React",
-    github: "https://github.com/danielevipy/earth",
-    demo: "",
-  },
-  {
-    image: CODE_IMG,
-    id: 1,
-    title: "Game Of Life",
-    stack: "Vite | React",
-    github: "https://github.com/Daniel3Levi/earth",
+    title: "Game of Life",
+    text: "Conway's cellular automaton in the browser.",
+    stack: ["React", "Vite"],
+    Icon: FaThLarge,
+    github: "https://github.com/danielevipy/game_of_life",
     demo: "https://gameoflife.danielevi.co.il/",
   },
   {
-    image: CODE_IMG,
-    id: 0,
-    title: "Personal-Trainer Website",
-    stack: "React",
+    title: "Earth",
+    text: "3D globe rendered in the browser.",
+    stack: ["Three.js", "React"],
+    Icon: FaGlobeAmericas,
+    github: "https://github.com/danielevipy/earth",
+  },
+  {
+    title: "Task Manager",
+    text: "Node.js API for managing tasks.",
+    stack: ["Node.js", "Express", "MongoDB"],
+    Icon: FaTasks,
+    github: "https://github.com/danielevipy/TaskManager",
+  },
+  {
+    title: "Store API",
+    text: "REST API for a store.",
+    stack: ["Node.js", "Express", "MongoDB"],
+    Icon: FaStore,
+    github: "https://github.com/danielevipy/Store-API",
+  },
+  {
+    title: "Gallery",
+    text: "Image gallery web app.",
+    stack: ["React", "Node.js", "Express"],
+    Icon: FaImages,
+    github: "https://github.com/danielevipy/ms_app_daniel_levi",
+  },
+  {
+    title: "Blog",
+    text: "Full-stack blog.",
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+    Icon: FaBlog,
+    github: "https://github.com/danielevipy/InBalance",
+  },
+  {
+    title: "Personal Trainer Website",
+    text: "Website for a personal trainer.",
+    stack: ["React"],
+    Icon: FaDumbbell,
     github: "https://github.com/danielevipy/client",
-    demo: "",
+  },
+  {
+    title: "Hangman Game",
+    text: "The classic word game.",
+    stack: ["Python"],
+    Icon: FaGamepad,
+    github: "https://github.com/danielevipy/HangmanGame",
+  },
+  {
+    title: "This Portfolio",
+    text: "The site you're looking at.",
+    stack: ["React"],
+    Icon: FaLaptopCode,
+    github: "https://github.com/danielevipy/daniel-protfolio",
   },
 ];
 
+const STEP = 3;
+
 const Portfolio = () => {
+  const [count, setCount] = useState(6);
+
   return (
-    <>
-      <section id="portfolio">
-        <h5>My Recent Work</h5>
+  <section id="portfolio" className="container reveal">
+    <p className="section-label">{"// selected work"}</p>
+    <h2 className="section-title">Portfolio</h2>
 
-        <h2>Portfolio</h2>
+    <div className="grid">
+      {projects.slice(0, count).map(({ title, text, stack, Icon, github, demo }) => (
+        <article key={title} className="card project">
+          <div className="project__cover">
+            <Icon />
+          </div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <ul className="chips">
+            {stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <div className="project__links">
+            <a href={github} className="btn" target="_blank" rel="noopener noreferrer">
+              Code
+            </a>
+            {demo && (
+              <a href={demo} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                Live Demo
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
 
-        <div className="container portfolio__container">
-          {data.map(({ id, image, title, stack, github, demo }) => (
-            <article key={id} className="portfolio__item">
-              <div className="portfolio__item-image">
-                <a href={demo} rel="noreferrer">
-                  <img src={image} alt={title} />
-                </a>
-              </div>
-              <div>
-                <h3>{title}</h3>
-              </div>
-              <div className="portfolio__item-cta">
-                <a href={github} className="btn" rel="noreferrer">
-                  Github
-                </a>
-                {demo !== "" ? (
-                  <a href={demo} className="btn btn-primary" rel="noreferrer">
-                    Live Demo
-                  </a>
-                ) : (
-                  <button disabled className="disable_btn">
-                    Live Demo
-                  </button>
-                )}
-              </div>
-              <p>{stack}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
+    <div className="center project__actions">
+      {count < projects.length && (
+        <button type="button" className="btn btn-primary" onClick={() => setCount(count + STEP)}>
+          Load More
+        </button>
+      )}
+      <a className="btn" href="https://github.com/danielevipy" target="_blank" rel="noopener noreferrer">
+        <FaGithub /> More on GitHub
+      </a>
+    </div>
+  </section>
   );
 };
+
 export default Portfolio;

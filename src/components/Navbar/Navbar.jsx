@@ -1,74 +1,33 @@
 import React, { useState } from "react";
-import "./navbar.css";
+
+const links = ["about", "experience", "skills", "portfolio", "terminal", "contact"];
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const scrollToSection = (id) => {
-    const section = document.getElementById(id);
-    const yOffset = -90;
-    const y =
-      section.getBoundingClientRect().top + window.pageYOffset + yOffset;
-    window.scrollTo({ top: y, behavior: "smooth" });
-    setIsOpen(false);
-  };
-
   return (
-    <div className="Navbar">
-      <span className="nav-logo">DanieLevi</span>
-      <div className={`nav-items ${isOpen && "open"}`}>
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("home");
-          }}
-        >
-          Home
-        </a>
-        <a
-          href="#about"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("about");
-          }}
-        >
-          About
-        </a>
-        <a
-          href="#portfolio"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("portfolio");
-          }}
-        >
-          Portfolio
-        </a>
-        <a
-          href="#experience"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("experience");
-          }}
-        >
-          Experience
-        </a>
-        <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("contact");
-          }}
-        >
-          Contact
-        </a>
-      </div>
-      <div
-        className={`nav-toggle ${isOpen && "open"}`}
+    <nav className="navbar">
+      <a href="#home" className="nav-logo">
+        <span>&lt;</span>DanieLevi<span> /&gt;</span>
+      </a>
+      <button
+        type="button"
+        className={`nav-toggle${isOpen ? " open" : ""}`}
+        aria-label="Toggle menu"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <div className="bar"></div>
+        <span />
+        <span />
+      </button>
+      <div className={`nav-items${isOpen ? " open" : ""}`}>
+        {links.map((id) => (
+          <a key={id} href={`#${id}`} onClick={() => setIsOpen(false)}>
+            {id}
+          </a>
+        ))}
       </div>
-    </div>
+    </nav>
   );
 };
 

@@ -1,98 +1,32 @@
 import React from "react";
-import "../skills/skills.css";
-import { ImCheckmark2 } from "react-icons/im";
 
-const Skills = () => {
-  return (
-    <>
-      <section id="skills">
-        <h5>Some of the technologies I've been working with lately</h5>
-        <h2>My Toolkit</h2>
-        <div className="container skills__container">
-          <article className="skills">
-            <div className="skills__head">
-              <h3>Backend Technologies</h3>
-            </div>
-            <ul className="skills__list">
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Node.js</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Express</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Koa</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Django</p>
-              </li>
-            </ul>
-          </article>
-          {/*  END - Backend Technologies  */}
-          <article className="skills">
-            <div className="skills__head">
-              <h3>Frontend Technologies</h3>
-            </div>
-            <ul className="skills__list">
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>HTML</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>CSS</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>React</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Redux</p>
-              </li>
-            </ul>
-          </article>
-          {/* END - Frontend Technologies */}
-          <article className="skills">
-            <div className="skills__head">
-              <h3>Database</h3>
-            </div>
-            <ul className="skills__list">
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>SQL</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>MongoDB</p>
-              </li>
-            </ul>
-          </article>
-          {/* END OF Database */}
-          <article className="skills">
-            <div className="skills__head">
-              <h3>Development Tools</h3>
-            </div>
-            <ul className="skills__list">
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Git</p>
-              </li>
-              <li>
-                <ImCheckmark2 className="skills__list-icon" />
-                <p>Postman</p>
-              </li>
-            </ul>
-          </article>
-          {/* END - Development Tools */}
-        </div>
-      </section>
-    </>
-  );
+export const groups = {
+  Languages: ["JavaScript", "TypeScript", "Python", "Java", "C/C++"],
+  Frontend: ["React", "Redux", "HTML", "CSS"],
+  "Backend & APIs": ["Node.js", "Express", "Koa", "Django", "REST APIs", "WebSockets", "Pub/Sub", "Event Listeners"],
+  Databases: ["PostgreSQL", "MongoDB", "SQL", "Supabase", "Pinecone"],
+  "AI & Automation": ["AWS Bedrock", "Claude", "OpenAI", "Anthropic", "LangChain", "LangGraph", "LangSmith", "Langfuse", "n8n", "Embeddings", "Vector search"],
+  "Cloud & DevOps": ["AWS EC2", "AWS S3", "Docker", "Linux", "GitHub Actions", "CI/CD"],
+  Testing: ["Playwright", "E2E testing", "Unit testing"],
 };
+
+const Skills = () => (
+  <section id="skills" className="container reveal">
+    <p className="section-label">{"// my toolkit"}</p>
+    <h2 className="section-title">Skills</h2>
+    <div className="grid">
+      {Object.entries(groups).map(([name, items]) => (
+        <article key={name} className="card">
+          <h3>{name}</h3>
+          <ul className="chips">
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Skills;
